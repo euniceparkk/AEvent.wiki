@@ -29,7 +29,7 @@
 | column    | data type    | details               |
 |-----------|--------------|-----------------------|
 | id        | integer      | not null, primary key |
-| category  | integer      | not null              |
+| category  | integer      | not null, unique      |
 | createdAt | timestampz   | not null              |
 | updatedAt | timestampz   | not null              |
 
