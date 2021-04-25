@@ -1,53 +1,52 @@
 ### Users
-| column        | data type    | details               |
-|---------------|--------------|-----------------------|
-| id            | integer      | not null, primary key |
-| username      | varchar(20)  | not null, unique      |
-| email         | varchar(50)  | not null, unique      |
-| hashedPassword| varchar(255) | not null              |
-| createdAt     | timestampz   | not null              |
-| updatedAt     | timestampz   | not null              |
+| column         | data type    | details               |
+|----------------|--------------|-----------------------|
+| id             | integer      | not null, primary key |
+| username       | varchar(20)  | not null, unique      |
+| email          | varchar(50)  | not null, unique      |
+| hashedPassword | varchar(255) | not null              |
+| createdAt      | timestampz   | not null              |
+| updatedAt      | timestampz   | not null              |
 
 ### Events
+| column       | data type    | details               |
+|--------------|--------------|-----------------------|
+| id           | integer      | not null, primary key |
+| title        | varchar(125) | not null              |
+| userId       | integer      | not null, foreign key |
+| categoryId   | integer      | not null, foreign key |
+| image        | text         | not null              |
+| description  | text         | not null              |
+| city         | varchar(100) |                       |
+| state        | varchar(100) |                       |
+| dateAndTime  | varchar(200) | not null              |
+| totalTickets | integer      | not null              |
+| ticketPrice  | integer      | not null              |
+| createdAt    | timestampz   | not null              |
+| updatedAt    | timestampz   | not null              |
+
+### Categories
 | column    | data type    | details               |
 |-----------|--------------|-----------------------|
 | id        | integer      | not null, primary key |
-| title     | varchar(100) | not null              |
-| userId   | text         | not null              |
-| categoryId   | text         | not null              |
-| image | text         | not null              |
-| description   | text         | not null              |
-| location| text         |                       |
-| dateAndTime  | integer      | not null, foreign key |
-| content   | text         | not null              |
-| content   | text         | not null              |
+| category  | integer      | not null              |
 | createdAt | timestampz   | not null              |
 | updatedAt | timestampz   | not null              |
 
-### Comments
-| column    | data type    | details               |
-|-----------|--------------|-----------------------|
-| id        | integer      | not null, primary key |
-| content   | varchar(255) | not null              |
-| articleId | integer      | not null, onDelete    |
-| userId    | integer      | not null              |
-| createdAt | timestampz   | not null              |
-| updatedAt | timestampz   | not null              |
-
-### PenPals
+### Favorites
 | column      | data type  | details               |
 |-------------|------------|-----------------------|
 | id          | integer    | not null, primary key |
-| followerId  | integer    | not null              |
-| followingId | integer    | not null              |
+| eventId     | integer    | not null, onDelete    |
+| userId      | integer    | not null              |
 | createdAt   | timestampz | not null              |
 | updatedAt   | timestampz | not null              |
 
-### Stamps
+### Tickets
 | column    | data type  | details               |
 |-----------|------------|-----------------------|
 | id        | integer    | not null, primary key |
-| articleId | integer    | not null, onDelete    |
+| eventId   | integer    | not null, onDelete    |
 | userId    | integer    | not null              |
 | createdAt | timestampz | not null              |
 | updatedAt | timestampz | not null              |
