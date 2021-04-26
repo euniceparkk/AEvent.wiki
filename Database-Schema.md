@@ -4,7 +4,7 @@
 | id             | integer      | not null, primary key |
 | username       | varchar(20)  | not null, unique      |
 | email          | varchar(50)  | not null, unique      |
-| hashedPassword | varchar(255) | not null              |
+| hashedPassword | varchar      | not null              |
 | createdAt      | timestampz   | not null              |
 | updatedAt      | timestampz   | not null              |
 
@@ -21,7 +21,7 @@
 | state        | varchar(100) |                       |
 | dateAndTime  | varchar(200) | not null              |
 | totalTickets | integer      | not null              |
-| ticketPrice  | integer      | not null              |
+| ticketPrice  | decimal      | not null              |
 | createdAt    | timestampz   | not null              |
 | updatedAt    | timestampz   | not null              |
 
